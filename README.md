@@ -9,7 +9,7 @@
 ## 📋 Project Overview & System Architecture
 
 <p align="center">
-  <img src="tout.jpg" alt="Full Modular Test Bench CAD Assembly" width="75%" />
+  <img src="tout.png" alt="Full Modular Test Bench CAD Assembly" width="75%" />
 </p>
 
 Deploying bimanual manipulation policies from simulation (NVIDIA Isaac) to physical hardware requires strict geometric repeatability without permanently bolting equipment to a single lab bench. This setup solves portability and spatial calibration through a self-contained aluminum-extrusion frame:
@@ -26,13 +26,13 @@ Deploying bimanual manipulation policies from simulation (NVIDIA Isaac) to physi
 To minimize moving mass while maintaining torsional stiffness on the aluminum rail, the base carriage plate underwent **Topology Optimization** in Fusion 360 before final CAD redesign and multi-material 3D printing (with brass heat-set threaded inserts):
 
 <p align="center">
-  <img src="opti%20topo%20simu.jpg" alt="Topology Optimization Load Path Simulation" width="48%" />
-  <img src="opti%20topo%20piece%20finale.png" alt="Redesigned Carriage Plate CAD" width="48%" />
+  <img src="opti%20topo%20simu.png" alt="Topology Optimization Load Path Simulation" height="220" />
+  <img src="opti%20topo%20piece%20finale.png" alt="Redesigned Carriage Plate CAD" height="220" />
 </p>
 
 <p align="center">
-  <img src="Chariot.png" alt="Carriage Assembly with V-Groove Rollers and Quick-Release Clamps" width="48%" />
-  <img src="IMG_0884.jpg" alt="3D-Printed Carriage Plate with Heat-Set Inserts" width="48%" />
+  <img src="Chariot.png" alt="Carriage Assembly with V-Groove Rollers and Quick-Release Clamps" height="250" />
+  <img src="IMG_0884.jpeg" alt="3D-Printed Carriage Plate with Heat-Set Inserts" height="250" />
 </p>
 
 - **Weight Reduction:** ~50% mass reduction compared to a solid plate while preserving direct load paths between the SO-101 base mounting bosses and the four rail roller bearings.
@@ -45,7 +45,7 @@ The test bench integrates both the **Leader** arm (for human teleoperation demon
 
 <p align="center">
   <img src="Bras%20Leader.png" alt="SO-101 Leader Arm CAD" width="48%" />
-  <img src="bras%20follower%20+%20Chariot.png" alt="SO-101 Follower Arm Mounted on Sliding Carriage" width="48%" />
+  <img src="bras%20follower%20%2B%20Chariot.png" alt="SO-101 Follower Arm Mounted on Sliding Carriage" width="48%" />
 </p>
 
 <p align="center">
@@ -67,27 +67,63 @@ To support both global scene perception and close-range manipulation, two custom
 </p>
 
 <p align="center">
-  <img src="vue%20de%20coupe%2022,5%20degre.png" alt="Cross-Section at 22.5 Degrees" width="48%" />
+  <img src="vue%20de%20coupe%2022%2C5%20degre.png" alt="Cross-Section at 22.5 Degrees" width="48%" />
   <img src="vue%20de%20coupe%2045%20degre.png" alt="Cross-Section at 45 Degrees" width="48%" />
 </p>
 
 <p align="center">
-  <img src="IMG_0845.jpg" alt="3D-Printed Indexed Wall Mount Prototype" width="45%" />
-  <img src="IMG_0886.jpg" alt="Bearing and Spring Detent Mechanism Close-Up" width="45%" />
+  <img src="IMG_0845.jpeg" alt="3D-Printed Indexed Wall Mount Prototype" width="45%" />
+  <img src="IMG_0886.jpeg" alt="Bearing and Spring Detent Mechanism Close-Up" width="45%" />
 </p>
 
 - **Discrete Angular Indexing (`22.5°` & `45°`):** Incorporates an **SKF 608 ball bearing** pivot paired with a spring-loaded locking pawl and notched detent teeth, allowing tool-free, repeatable camera tilt adjustments inside the enclosure without losing angular calibration.
 
 #### B. Eye-in-Hand Wrist Mount & Full Physical Prototype
 <p align="center">
-  <img src="EB1A17B6-561F-45EF-8449-71ABDECD8487.jpg" alt="Eye-in-Hand RealSense Wrist Mount on SO-101" width="48%" />
-  <img src="07CE6F7C-D6E7-4968-83DD-864F21316A5B.jpg" alt="Assembled Physical SO-101 Arm on Optimized Carriage" width="48%" />
+  <img src="EB1A17B6-561F-45EF-8449-71ABDECD8487.jpeg" alt="Eye-in-Hand RealSense Wrist Mount on SO-101" width="48%" />
+  <img src="07CE6F7C-D6E7-4968-83DD-864F21316A5B.jpeg" alt="Assembled Physical SO-101 Arm on Optimized Carriage" width="48%" />
 </p>
 
 - **Eye-in-Hand Mount (`EB1A17B6-561F-45EF-8449-71ABDECD8487.jpg`):** Lightweight ventilated shroud mounted directly onto the wrist link of the SO-101 Follower arm, maintaining a constant rigid transform between the optical sensor and the TPU gripper regardless of bench placement.
 
 ---
 
+## 🧬 Generative Design R&D — SO-101 Forearm Link (Personal Exploration)
+
+Alongside the main test bench build, I initiated a personal R&D study using **Autodesk Fusion 360 Generative Design** to push mass reduction and structural efficiency further on the **SO-101 Follower arm** primary structural link.
+
+<p align="center">
+  <img src="piecedebase.png" alt="Original SO-101 Forearm Link (Baseline)" height="220" />
+  <img src="designgene1.jpg" alt="Final Triangulated X-Cage Generative Outcome" height="220" />
+</p>
+
+### 1. Baseline Part & Multi-Axis Load Cases
+Starting from the original open-source SO-101 forearm link (`piecedebase.png`), the design space was strictly constrained to generate a printable organic lattice without breaking kinematic compatibility:
+- **Preserved Geometries (Interfaces):** The **Feetech STS3215** servo pocket on the left end, the 4-hole servo horn mounting boss, and the opposite pivot clevis with its anti-rotation indexing lug were locked as non-design interfaces.
+- **Obstacle Geometries:** Keep-out zones were modeled for the servo body, full joint range of motion, cable routing paths, and screw/nut tool clearances.
+- **Combined Load Cases:** The solver was subjected to simultaneous worst-case payloads:
+  - Vertical bending from payload + gravity at full arm extension.
+  - Lateral bending and torsional moments generated during high-speed bimanual sweeping motions.
+  - Reaction torque directly at the servo horn mounting holes.
+
+### 2. Iterative Convergence & Symmetry Challenges
+Getting a clean, symmetric, 3D-printable lattice required several solver iterations:
+
+<p align="center">
+  <img src="desiggene2.png" alt="Early Asymmetric Generative Iteration" height="210" />
+  <img src="designgene3.png" alt="Intermediate Iteration Showing Internal Pocket Artifacts" height="210" />
+</p>
+
+- **Overcoming Asymmetric Load Paths (`desiggene2.png`, `designgene3.png`):** Because the servo horn (driven side) and the passive pivot (idler side) transfer loads differently, early unconstrained runs produced heavily asymmetric, twisted struts prone to torsional flex and difficult to slice cleanly.
+- **Enforcing Mid-Plane Symmetry & Obstacle Cleanup:** Adding a symmetry plane constraint forced the solver to balance upper and lower load paths, while refining the internal servo obstacle grid eliminated protruding artifacts inside the motor housing.
+
+### 3. Final Symmetric X-Truss Outcome
+<p align="center">
+  <img src="designgene4.jpg" alt="Symmetric Generative Outcome Stress Map" height="220" />
+  <img src="designgene1.jpg" alt="Final Triangulated X-Cage Outcome" height="220" />
+</p>
+
+- **Balanced Triangulated X-Cage (`designgene4.jpg`, `designgene1.jpg`):** Compared to the bulky baseline link (`piecedebase.png`), the final converged iteration forms a dense, balanced double-deck X-truss with uniform stress distribution (green "ideal stress" band across all primary struts, zero thin fragile filaments) ready for B-Rep conversion and FDM tree-support printing[cite: 40, 41, 42, 43, 44].
 ## 📂 Repository Contents
 
 - `README.md` — Project overview, mechanical design documentation, and hardware build showcase.
