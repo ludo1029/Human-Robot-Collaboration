@@ -94,7 +94,7 @@ Alongside the main test bench build, I initiated a personal R&D study using **Au
 
 <p align="center">
   <img src="piecedebase.png" alt="Original SO-101 Forearm Link (Baseline)" height="220" />
-  <img src="designgene1.jpg" alt="Final Triangulated X-Cage Generative Outcome" height="220" />
+  <img src="designgene1.png" alt="Final Triangulated X-Cage Generative Outcome" height="220" />
 </p>
 
 ### 1. Baseline Part & Multi-Axis Load Cases
@@ -119,8 +119,8 @@ Getting a clean, symmetric, 3D-printable lattice required several solver iterati
 
 ### 3. Final Symmetric X-Truss Outcome
 <p align="center">
-  <img src="designgene4.jpg" alt="Symmetric Generative Outcome Stress Map" height="220" />
-  <img src="designgene1.jpg" alt="Final Triangulated X-Cage Outcome" height="220" />
+  <img src="designgene4.png" alt="Symmetric Generative Outcome Stress Map" height="220" />
+  <img src="designgene1.png" alt="Final Triangulated X-Cage Outcome" height="220" />
 </p>
 
 - **Balanced Triangulated X-Cage (`designgene4.jpg`, `designgene1.jpg`):** Compared to the bulky baseline link (`piecedebase.png`), the final converged iteration forms a dense, balanced double-deck X-truss with uniform stress distribution (green "ideal stress" band across all primary struts, zero thin fragile filaments) ready for B-Rep conversion and FDM tree-support printing[cite: 40, 41, 42, 43, 44].
